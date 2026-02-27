@@ -39,7 +39,7 @@ def main():
 			for j in  shots:
 				if  i.collides_with(j):
 					j.kill()
-					i.kill()
+					i.split()
 		screen.fill ('black')
 		for item in drawable:
 			item.draw(screen)
