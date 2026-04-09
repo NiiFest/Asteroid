@@ -8,7 +8,11 @@ class Player(CircleShape):
 	def __init__(self, x, y):
 		super().__init__(x, y, PLAYER_RADIUS)
 		self.trigger_time = 0
+		self.powerup_list = []
 		self.rotation = 0
+		self.image = pygame.image.load("images/player.png")
+		self.scale_image = pygame.transform.scale(self.image, (100, 100))
+		self.rect = self.image.get_rect(center = self.position)
 # Player Object
 	def triangle(self):
 		forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -19,7 +23,9 @@ class Player(CircleShape):
 		return [a, b, c]
 
 	def draw(self, screen):
-		pygame.draw.polygon(screen,"white",self.triangle(),LINE_WIDTH)
+		pygame.draw.polygon(screen,"yellow",self.triangle(),0)
+		if "shield" in self.powerup_list:
+			pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)
 
 	def rotate(self, dt):
 		self.rotation += PLAYER_TURN_SPEED * dt
